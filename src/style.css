@@ -87,6 +87,7 @@ h3 + p {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
   min-width: 200px;
   box-sizing: border-box;
+  transition: transform 0.5s ease-out, opacity 0.5s ease-out, box-shadow 0.5s ease-out;
 }
 
 
@@ -123,9 +124,59 @@ h3 + p {
 #pokemon-winner-type .pokemon-card {
   min-width: auto;
   padding: 10px;
+  animation: popIn 0.5s ease-out forwards;
 }
 
 #pokemon-winner-type .pokemon-card img {
   width: 96px;
   height: 96px;
+}
+
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Clases para tarjetas de ganador y perdedor */
+.pokemon-card.highlight-winner {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px 5px #FFD700;
+  animation: winnerPulse 0.8s ease-out forwards;
+
+}
+
+@keyframes winnerPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  60% {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px 10px #FFD700;
+  }
+  100% {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px 5px #FFD700;
+  }
+}
+
+.pokemon-card.fade-loser {
+  transform: scale(0.95);
+  opacity: 0.4;
+}
+
+#start-battle-btn:disabled,
+#start-battle-btn:disabled:hover {
+  background-color: #cccccc;
+  color: #888888; 
+  cursor: not-allowed; 
+  transform: none;  
+  box-shadow: none; 
 }

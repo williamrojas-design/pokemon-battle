@@ -3,6 +3,7 @@ import "./style.css";
 let app = document.querySelector("#app");
 let buttonNewBattle = document.getElementById("nbattle-btn");
 let paraphFighting = document.createElement("p");
+let buttonBattle = document.createElement("button");
 let pokemonWinner;
 let pokemonWinnerType;
 let h3Winner = document.createElement("h3");
@@ -12,6 +13,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
   buttonNewBattle.addEventListener("click", newBattle);
 
   async function newBattle() {
+    buttonNewBattle.disabled = true;
     app.innerHTML = "";
 
     let idFighter1 = pokeIdRandom();
@@ -29,15 +31,6 @@ document.addEventListener("DOMContentLoaded", (event) => {
       pokeData(`https://pokeapi.co/api/v2/pokemon/${idFighter2}`),
     ]);
 
-
-    if (dataFighter1.stats[1].base_stat > dataFighter2.stats[1].base_stat) {
-      pokemonWinner = dataFighter1.name;
-      pokemonWinnerType = dataFighter1.types[0].type.name;
-    } else {
-      pokemonWinner = dataFighter2.name;
-      pokemonWinnerType = dataFighter2.types[0].type.name;
-    }
-
     let battleTittle = document.createElement("h1");
 
     battleTittle.textContent = `${dataFighter1.name} VS ${dataFighter2.name}`;
@@ -50,6 +43,19 @@ document.addEventListener("DOMContentLoaded", (event) => {
     let card1 = pokeCard(dataFighter1);
     let card2 = pokeCard(dataFighter2);
 
+
+    if (dataFighter1.stats[1].base_stat > dataFighter2.stats[1].base_stat) {
+      pokemonWinner = dataFighter1.name;
+      pokemonWinnerType = dataFighter1.types[0].type.name;
+      card1.id = "winner-card";
+      card2.id = "loser-card";
+    } else {
+      pokemonWinner = dataFighter2.name;
+      pokemonWinnerType = dataFighter2.types[0].type.name;
+      card2.id = "winner-card";
+      card1.id = "loser-card";
+    }
+
     fightersContainer.appendChild(card1);
     fightersContainer.appendChild(card2);
 
@@ -61,12 +67,13 @@ document.addEventListener("DOMContentLoaded", (event) => {
 
     app.appendChild(paraphBattle);
 
-    let buttonBattle = document.createElement("button");
+    buttonBattle = document.createElement("button");
     buttonBattle.id = "start-battle-btn";
     buttonBattle.textContent = "Battle";
     buttonBattle.addEventListener("click", startBattle);
 
     app.appendChild(buttonBattle);
+    buttonNewBattle.disabled = false;
   }
 
   //Función asíncrona para traer la información de los Pokemon
@@ -136,6 +143,9 @@ document.addEventListener("DOMContentLoaded", (event) => {
   }
 
   function startBattle() {
+    buttonBattle.disabled = true;
+    buttonNewBattle.disabled = true;
+
     paraphFighting.innerHTML = "";
     h3Winner.innerHTML = "";
     paraphTypeWinner.innerHTML = "";
@@ -144,22 +154,30 @@ document.addEventListener("DOMContentLoaded", (event) => {
       previousSameTypeDiv.remove();
     }
 
-    paraphFighting.textContent = "Fighting";
-    app.appendChild(paraphFighting);
+    buttonBattle.textContent = "Fighting";
+    // app.appendChild(paraphFighting);
 
     setTimeout(() => {
-      paraphFighting.textContent = "Fighting.";
+      buttonBattle.textContent = "Fighting.";
     }, 500);
 
     setTimeout(() => {
-      paraphFighting.textContent = "Fighting..";
+      buttonBattle.textContent = "Fighting..";
     }, 1000);
 
     setTimeout(() => {
-      paraphFighting.textContent = "Fighting...";
+      buttonBattle.textContent = "Fighting...";
     }, 1500);
 
     setTimeout(() => {
+      buttonNewBattle.disabled = false;
+      buttonBattle.textContent = "Battle";
+
+      let winnerCard = document.getElementById("winner-card");
+      let loserCard = document.getElementById("loser-card");
+      if (winnerCard) winnerCard.classList.add("highlight-winner");
+      if (loserCard) loserCard.classList.add("fade-loser");
+
       h3Winner.textContent = `Winner: ${pokemonWinner}`;
       paraphTypeWinner.textContent = `Type: ${pokemonWinnerType}`;
 
